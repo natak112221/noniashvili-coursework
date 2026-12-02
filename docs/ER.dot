@@ -1,0 +1,8 @@
+digraph ER {
+  graph [rankdir=LR, bgcolor=white];
+  node [shape=record, fontname="DejaVu Sans", style=filled, fillcolor="#eff4ff"];
+  users [label="{users|id INTEGER PK\lusername TEXT UNIQUE\lpassword_hash TEXT\lrole TEXT CHECK\l}"];
+  clients [label="{clients|id INTEGER PK\lname TEXT NOT NULL\lemail TEXT\lphone TEXT\lcreated_at TEXT\l}"];
+  tasks [label="{tasks|id INTEGER PK\ltitle TEXT NOT NULL\ldescription TEXT\lstatus TEXT CHECK\lpriority TEXT CHECK\lclient_id INTEGER FK\ldue_date TEXT\lcreated_at TEXT\l}"];
+  clients -> tasks [label=" 1 : 0..N ", fontname="DejaVu Sans"];
+}

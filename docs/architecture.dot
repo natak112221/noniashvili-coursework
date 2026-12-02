@@ -1,0 +1,12 @@
+digraph Architecture {
+  graph [rankdir=LR, bgcolor=white];
+  node [shape=box, style="rounded,filled", fillcolor="#eff4ff", fontname="DejaVu Sans"];
+  edge [fontname="DejaVu Sans"];
+  ui [label="Браузер\nHTML, CSS, JavaScript"];
+  app [label="Flask\nВалидация и роли"];
+  sql [label="SQLite\nПользователи, клиенты, задачи"];
+  rates [label="cbr-xml-daily.ru\nКурсы валют"];
+  ui -> app [label="HTTP / JSON", dir=both];
+  app -> sql [label="SQL", dir=both];
+  app -> rates [label="HTTPS / JSON", dir=both];
+}
